@@ -35,6 +35,25 @@ async function seed() {
       qcType: thermoId,
       testName: "การทดสอบอุณหภูมิเตารีด (Thermostat)",
       detail: "ตรวจสอบอุณหภูมิเตารีดตามค่ามาตรฐาน",
+      script: {
+        TemperatureMin: 180,
+        TemperatureMax: 220,
+        CurrentMax: 5,
+        StartMoment: 10,
+        EndMoment: 60,
+        m1: 3.0,
+        c1: -107.215175,
+        m2: 1.303553,
+        c2: 150.0,
+        k1: 0.025162,
+        x01: 54.910754,
+        m3: 3.0,
+        c3: -147.789114,
+        m4: 0.789323,
+        c4: 149.999916,
+        k2: 0.036467,
+        x02: 30.0,
+      },
     });
   }
   if (seawardId) {

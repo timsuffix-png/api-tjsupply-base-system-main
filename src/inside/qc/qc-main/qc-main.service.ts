@@ -89,11 +89,23 @@ export class QcMainService {
       .execute()
 
       if (updateQcMainDto.script){
-        await this.qcScriptRepository.createQueryBuilder()
-        .update(QcScript)
-        .set({script: updateQcMainDto.script})
-        .where("qcMain = :qcMainID", {qcMainID})
-        .execute()
+        const existingScript = await this.qcScriptRepository.createQueryBuilder("script")
+        .where("script.qcMain = :qcMainID", {qcMainID})
+        .getOne()
+
+        if (existingScript) {
+          await this.qcScriptRepository.createQueryBuilder()
+          .update(QcScript)
+          .set({script: updateQcMainDto.script})
+          .where("qcMain = :qcMainID", {qcMainID})
+          .execute()
+        } else {
+          await this.qcScriptRepository.createQueryBuilder()
+          .insert()
+          .into(QcScript)
+          .values({qcMain: qcMainID as any, script: updateQcMainDto.script})
+          .execute()
+        }
       }
 
       return {error: false, message: `update qc main complete.`}

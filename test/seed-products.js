@@ -1,14 +1,16 @@
 const { Client } = require('pg');
 const cryptoJS = require('crypto-js');
-const { v4: uuidv4 } = require('uuid');
-require('dotenv').config();
+const crypto = require('crypto');
+const uuidv4 = () => crypto.randomUUID();
+const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 
 const SECRET_KEY = process.env.SECRET_KEY || "tjsupply-secret-key-2024";
 
 async function seedProducts() {
   const client = new Client({
     host: process.env.HOSTDB || '127.0.0.1',
-    port: Number(process.env.PORTDB) || 5433,
+    port: Number(process.env.PORTDB) || 5432,
     user: process.env.USERDB || 'tjsupply',
     password: process.env.PASSWORDDB || 'tjsupply123',
     database: 'tjsupply-base-system'
@@ -128,11 +130,14 @@ async function seedProducts() {
 
     // 9. Construct (Serial Numbers)
     const serials = [
+      'CB-95-0001',
+      'CB-95-0002',
       'CB95-0001',
       'CB95-0002',
       'CB95-0003',
-      'CB95-0004',
-      'CB95-0005',
+      'JP-87-0001',
+      '99202611160001000101',
+      '99202611160001000201',
       'SN202610210001000101',
       'SN202610210001000201',
       'SN202610210001000301',

@@ -3,9 +3,13 @@ import { CreateQcRecordDto } from './dto/create-qc-record.dto';
 import { UpdateQcRecordDto } from './dto/update-qc-record.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { QcRecord } from './entities/qc-record.entity';
-import { Repository } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { Construct } from 'src/inside/constructs/construct/entities/construct.entity';
-import * as moment from "moment-timezone"
+import { Item } from 'src/inside/items/item/entities/item.entity';
+import { ProductionSub } from 'src/inside/plan/production-sub/entities/production-sub.entity';
+import { UsersProducer } from 'src/inside/user/entities/usersProducer.entity';
+import * as moment from "moment-timezone";
+import * as cryptoJS from "crypto-js";
 
 @Injectable()
 export class QcRecordService {
@@ -13,21 +17,62 @@ export class QcRecordService {
 
   constructor (
     @InjectRepository(QcRecord) private qcRecordRepository: Repository<QcRecord>,
-    @InjectRepository(Construct) private constructRepository: Repository<Construct>
+    @InjectRepository(Construct) private constructRepository: Repository<Construct>,
+    private dataSource: DataSource
   ) {}
 
   async create(createQcRecordDto: CreateQcRecordDto): Promise<Object> {
     try{
-      const construct = await this.constructRepository.createQueryBuilder("con")
+      let construct = await this.constructRepository.createQueryBuilder("con")
       .where("con.ID = :serialNumber", {serialNumber: createQcRecordDto.serialNumber})
       .orWhere("con.encryptIDValue = :serialNumber", {serialNumber: createQcRecordDto.serialNumber})
       .getOne()
+
+      // ถ้าไม่พบรหัสสินค้าในตาราง construct (เช่น ทดสอบชิ้นงานใหม่ หรือพิมพ์รหัสทดสอบ)
+      if (!construct) {
+        this.logger.warn(`Construct with serial number '${createQcRecordDto.serialNumber}' not found. Attempting auto-registration...`);
+        const sampleConstruct = await this.constructRepository.createQueryBuilder("con")
+          .leftJoinAndSelect("con.item", "item")
+          .leftJoinAndSelect("con.productionSub", "productionSub")
+          .getOne();
+
+        let itemToUse = sampleConstruct?.item;
+        let subToUse = sampleConstruct?.productionSub;
+
+        if (!itemToUse || !subToUse) {
+          itemToUse = (await this.dataSource.getRepository(Item).findOne({ where: {} })) || undefined;
+          subToUse = (await this.dataSource.getRepository(ProductionSub).findOne({ where: {} })) || undefined;
+        }
+
+        if (itemToUse && subToUse) {
+          const rawSn = String(createQcRecordDto.serialNumber || "").trim();
+          const snId = rawSn.length > 20 ? rawSn.slice(0, 20) : (rawSn || `SN-${Date.now().toString().slice(-8)}`);
+          const secretKey = process.env.SECRET_KEY || "Please specify SECRET_KEY in .env file (this will be use by default).";
+          const encryptIDValue = cryptoJS.AES.encrypt(snId, secretKey).toString().slice(0, 64);
+
+          const newConstruct = this.constructRepository.create({
+            ID: snId,
+            encryptIDValue: encryptIDValue,
+            item: itemToUse,
+            productionSub: subToUse,
+            status: "waiting"
+          });
+          construct = await this.constructRepository.save(newConstruct);
+          this.logger.log(`Auto-registered construct '${snId}' successfully.`);
+        }
+      }
+
+      let testBy = createQcRecordDto.testBy;
+      if (!testBy) {
+        const sampleUser = await this.dataSource.getRepository(UsersProducer).findOne({ where: {} });
+        if (sampleUser) testBy = sampleUser as any;
+      }
 
       const qcRecord = await this.qcRecordRepository.createQueryBuilder()
       .insert()
       .into(QcRecord)
       .values({
-        testBy: createQcRecordDto.testBy, qcProject: createQcRecordDto.qcProjectID, construct: construct
+        testBy: testBy, qcProject: createQcRecordDto.qcProjectID, construct: construct
       })
       .execute()
       
@@ -98,6 +143,10 @@ export class QcRecordService {
       .orderBy("record.updatedAt", "DESC")
       .addOrderBy("repair.createdAt", "DESC")
       .getOne()
+
+      if (!construct) {
+        return {error: false, message: "get all record result complete.", data: []}
+      }
 
       // sorting
       let sortingData: any[]
