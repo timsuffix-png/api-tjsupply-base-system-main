@@ -6,7 +6,7 @@ URL = "http://localhost:3021/api/v1/"
 # add user
 user1 = req.post(URL + "user", json={
   "username": "Supapit123",
-  "password": "SupapitPassword",
+  "password": "1234",
   "name": "ศุภาพิชญ์",
   "surname": "รักษาทรัพย์",
   "role": "m---------",
@@ -18,7 +18,7 @@ user1 = req.post(URL + "user", json={
 
 user2 = req.post(URL + "user", json={
   "username": "Pitsini123",
-  "password": "PitsiniPassword",
+  "password": "1234",
   "name": "พิชญ์สินี",
   "surname": "เดชบุญ",
   "role": "-s--------",
@@ -30,7 +30,7 @@ user2 = req.post(URL + "user", json={
 
 user3 = req.post(URL + "user", json={
   "username": "Preeya123",
-  "password": "PreeyaPassword",
+  "password": "1234",
   "name": "ปรียา",
   "surname": "มั่นคง",
   "role": "--t-------",
@@ -42,7 +42,7 @@ user3 = req.post(URL + "user", json={
 
 user4 = req.post(URL + "user", json={
   "username": "Wannapa123",
-  "password": "WannapaPassword",
+  "password": "1234",
   "name": "วรรณภา",
   "surname": "ศรีเจริญพาณิชย์",
   "role": "---w------",
@@ -54,7 +54,7 @@ user4 = req.post(URL + "user", json={
 
 user5 = req.post(URL + "user", json={
   "username": "Pimpa123",
-  "password": "PimpaPassword",
+  "password": "1234",
   "name": "พิมพา",
   "surname": "จตุพิทยากร",
   "role": "mstw------",
@@ -66,7 +66,7 @@ user5 = req.post(URL + "user", json={
 
 user6 = req.post(URL + "user", json={
   "username": "Treesa123",
-  "password": "TreesaPassword",
+  "password": "1234",
   "name": "ตรีษา",
   "surname": "พิชิตชัย",
   "role": "-stw------",
@@ -78,7 +78,7 @@ user6 = req.post(URL + "user", json={
 
 user7 = req.post(URL + "user", json={
   "username": "Thanabodee123",
-  "password": "ThanabodeePassword",
+  "password": "1234",
   "name": "ธนาบดี",
   "surname": "วรภัทรศิริสกุล",
   "role": "--tw------",
@@ -90,7 +90,7 @@ user7 = req.post(URL + "user", json={
 
 user8 = req.post(URL + "user", json={
   "username": "Thawan123",
-  "password": "ThawanPassword",
+  "password": "1234",
   "name": "ธาวัลย์",
   "surname": "อุดมวงศ์",
   "role": "-s-w------",
@@ -102,7 +102,7 @@ user8 = req.post(URL + "user", json={
 
 user9 = req.post(URL + "user", json={
   "username": "Ariya123",
-  "password": "AriyaPassword",
+  "password": "1234",
   "name": "อารียา",
   "surname": "วรวงศ์คุณากร",
   "role": "---w------",
@@ -114,7 +114,7 @@ user9 = req.post(URL + "user", json={
 
 user10 = req.post(URL + "user", json={
   "username": "Chonnika123",
-  "password": "ChonnikaPassword",
+  "password": "1234",
   "name": "ชนนิกา",
   "surname": "จันทรประการ",
   "role": "---w------",
@@ -162,7 +162,7 @@ user13 = req.post(URL + "user", json={
 
 user14 = req.post(URL + "user", json={
   "username": "tester",
-  "password": "tester",
+  "password": "1234",
   "name": "ครองขวัญ",
   "surname": "กฤษฎ์พงษ์",
   "role": "--t-------",

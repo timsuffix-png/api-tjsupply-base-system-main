@@ -4,7 +4,7 @@ async function run() {
   const users = [
     {
       username: "admin",
-      password: "adminpassword",
+      password: "1234",
       name: "Admin",
       surname: "TJSupply",
       role: "mstw------",
@@ -15,7 +15,7 @@ async function run() {
     },
     {
       username: "Preeya123",
-      password: "PreeyaPassword",
+      password: "1234",
       name: "ปรียา",
       surname: "มั่นคง",
       role: "--t-------",
