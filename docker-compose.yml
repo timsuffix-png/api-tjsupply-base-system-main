@@ -26,6 +26,7 @@ services:
       - "5432"
     volumes:
       - tjsupply-data:/var/lib/postgresql/data:rw
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
 
 volumes:
   api-upload-data:
